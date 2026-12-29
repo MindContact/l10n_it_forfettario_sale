@@ -1,0 +1,62 @@
+# Runs the module test suite on Odoo 18 for every pull request and for the
+# release branch. The job name is the status check required by branch protection.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: ['18.0']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U odoo"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: addons/l10n_it_forfettario_sale
+      - name: Checkout base module
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: MindContact/l10n_it_forfettario
+          ref: '18.0'
+          path: addons/l10n_it_forfettario
+
+      - name: Check Python and XML syntax
+        run: |
+          python3 -m compileall -q addons/l10n_it_forfettario_sale
+          find addons/l10n_it_forfettario_sale -name '*.xml' -print0 | xargs -0 -n1 python3 -c "import sys, xml.dom.minidom as m; m.parse(sys.argv[1])"
+
+      - name: Run tests on Odoo 18
+        run: |
+          set -o pipefail
+          # the image entrypoint takes the database connection from these variables
+          docker run --rm --network host \
+            -e HOST=localhost -e USER=odoo -e PASSWORD=odoo \
+            -v "$PWD/addons:/mnt/extra-addons:ro" odoo:18 odoo \
+            -d test -i sale,l10n_it_forfettario_sale --without-demo=False --no-http \
+            --test-enable --test-tags /l10n_it_forfettario_sale --stop-after-init 2>&1 | tee odoo.log
+          grep -E 'odoo\.tests\.result: ' odoo.log | tail -1
+          if grep -qE '^[0-9-]+ [0-9:,]+ [0-9]+ (ERROR|CRITICAL) ' odoo.log; then
+            echo "::error::errors in the Odoo log"; exit 1
+          fi
+          grep -qE 'odoo\.tests\.result: 0 failed, 0 error\(s\) of [1-9][0-9]* tests' odoo.log

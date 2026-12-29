@@ -1,0 +1,36 @@
+name: Segnala un problema
+description: Qualcosa non funziona o un calcolo non torna
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Usa dati inventati: niente nomi di clienti, partite IVA o importi reali.
+        Il modulo fa stime: per la dichiarazione valgono solo i dati del commercialista.
+  - type: input
+    id: versions
+    attributes:
+      label: Versioni
+      description: Versione di Odoo e del modulo (Fatturazione → Forfettario → Versione e Novità)
+      placeholder: Odoo 18.0 Community, modulo 18.0.1.0.0
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Configurazione fiscale
+      description: Cassa previdenziale, aliquota dell'imposta sostitutiva, criterio di cassa
+      placeholder: Gestione Separata, 15%, incasso effettivo
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passi per riprodurre
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Risultato atteso e risultato ottenuto
+      description: Se è una regola fiscale, cita la fonte (norma, circolare, istruzioni del modello)
+    validations:
+      required: true
