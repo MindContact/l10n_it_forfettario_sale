@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 
 from odoo.addons.l10n_it_forfettario.tests.common import ForfettarioCommon
 
@@ -123,3 +123,19 @@ class TestSaleBridge(ForfettarioCommon):
         order._action_cancel()
         self.assertEqual(expected.state, 'invoiced',
                          "annullare l'ordine non deve riaprire un lavoro fatturato")
+
+    def test_venditore_senza_permessi_contabili(self):
+        salesman = new_test_user(
+            self.env, 'venditore', groups='sales_team.group_sale_salesman',
+            company_id=self.company.id, company_ids=[(6, 0, self.company.ids)])
+        order = self._order()
+        # "own documents only": the salesperson works on their own order
+        order.user_id = salesman
+        order = order.with_user(salesman)
+        order.action_confirm()
+        expected = order.sudo().l10n_it_forfettario_expected_revenue_id
+        self.assertEqual(expected.state, 'confirmed')
+        self.assertEqual(expected.company_id, self.company)
+
+        order._action_cancel()
+        self.assertEqual(expected.state, 'cancelled')

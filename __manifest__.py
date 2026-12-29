@@ -18,7 +18,7 @@
     'maintainer': "MindContact",
     'website': "https://www.mindcontact.net",
     'category': 'Accounting/Localizations',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.0.1',
     'depends': ['sale', 'l10n_it_forfettario'],
     'data': [
         'views/sale_order_views.xml',

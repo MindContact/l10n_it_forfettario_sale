@@ -34,12 +34,14 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           path: addons/l10n_it_forfettario_sale
+          persist-credentials: false
       - name: Checkout base module
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: MindContact/l10n_it_forfettario
           ref: '18.0'
           path: addons/l10n_it_forfettario
+          persist-credentials: false
 
       - name: Check Python and XML syntax
         run: |
