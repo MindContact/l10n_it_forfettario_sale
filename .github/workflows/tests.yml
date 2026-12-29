@@ -49,9 +49,10 @@ jobs:
       - name: Run tests on Odoo 18
         run: |
           set -o pipefail
+          # the image entrypoint takes the database connection from these variables
           docker run --rm --network host \
-            -v "$PWD/addons:/mnt/extra-addons:ro" odoo:18 \
-            odoo --db_host=localhost --db_user=odoo --db_password=odoo \
+            -e HOST=localhost -e USER=odoo -e PASSWORD=odoo \
+            -v "$PWD/addons:/mnt/extra-addons:ro" odoo:18 odoo \
             -d test -i sale,l10n_it_forfettario_sale --without-demo=False --no-http \
             --test-enable --test-tags /l10n_it_forfettario_sale --stop-after-init 2>&1 | tee odoo.log
           grep -E 'odoo\.tests\.result: ' odoo.log | tail -1
