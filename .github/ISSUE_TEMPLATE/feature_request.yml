@@ -1,0 +1,20 @@
+name: Proponi una funzione
+description: Un'idea per migliorare il modulo
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Che problema risolve
+      description: Chi ne ha bisogno e in quale situazione
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Cosa proponi
+  - type: textarea
+    id: sources
+    attributes:
+      label: Riferimenti
+      description: Norme, circolari o esempi utili

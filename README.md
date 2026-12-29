@@ -27,8 +27,8 @@ Serve Odoo 18.0 con `sale` e [`l10n_it_forfettario`](https://github.com/MindCont
 
 ```bash
 cd /percorso/dei/tuoi/addons
-git clone https://github.com/MindContact/l10n_it_forfettario.git
-git clone https://github.com/MindContact/l10n_it_forfettario_sale.git
+git clone -b 18.0 https://github.com/MindContact/l10n_it_forfettario.git
+git clone -b 18.0 https://github.com/MindContact/l10n_it_forfettario_sale.git
 ```
 
 Riavvia Odoo e aggiorna la lista delle app. Il modulo è `auto_install`: si installa da solo quando nel database ci sono sia `sale` sia `l10n_it_forfettario`. A mano:
@@ -38,7 +38,7 @@ odoo-bin -d <database> -i l10n_it_forfettario_sale --stop-after-init   # install
 odoo-bin -d <database> -u l10n_it_forfettario_sale --stop-after-init   # aggiornamento
 ```
 
-Non c'è nulla da configurare: vale la configurazione del modulo base ([guida all'installazione](https://github.com/MindContact/l10n_it_forfettario/blob/master/doc/installazione.md)). Il ponte agisce solo sulle aziende con *Regime Forfettario* attivo.
+Non c'è nulla da configurare: vale la configurazione del modulo base ([guida all'installazione](https://github.com/MindContact/l10n_it_forfettario/blob/18.0/doc/installazione.md)). Il ponte agisce solo sulle aziende con *Regime Forfettario* attivo.
 
 La disinstallazione toglie il collegamento fra ordini e lavori previsti; i lavori già creati restano nel modulo base.
 
