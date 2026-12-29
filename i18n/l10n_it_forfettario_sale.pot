@@ -1,0 +1,52 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_it_forfettario_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20260926\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 07:07+0000\n"
+"PO-Revision-Date: 2026-12-29 07:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_it_forfettario_sale
+#: model_terms:ir.ui.view,arch_db:l10n_it_forfettario_sale.view_order_form_forfettario
+msgid ""
+"<span class=\"o_stat_text\">Lavoro</span>\n"
+"                        <span class=\"o_stat_text\">Previsto</span>"
+msgstr ""
+
+#. module: l10n_it_forfettario_sale
+#: model:ir.model.fields,help:l10n_it_forfettario_sale.field_sale_order__l10n_it_forfettario_expected_revenue_id
+msgid "Entrata prevista generata alla conferma dell'ordine."
+msgstr ""
+
+#. module: l10n_it_forfettario_sale
+#. odoo-python
+#: code:addons/l10n_it_forfettario_sale/models/sale_order.py:0
+msgid "Generato automaticamente dall'ordine di vendita %s."
+msgstr ""
+
+#. module: l10n_it_forfettario_sale
+#. odoo-python
+#: code:addons/l10n_it_forfettario_sale/models/sale_order.py:0
+#: model:ir.model.fields,field_description:l10n_it_forfettario_sale.field_sale_order__l10n_it_forfettario_expected_revenue_id
+msgid "Lavoro da Fatturare"
+msgstr ""
+
+#. module: l10n_it_forfettario_sale
+#. odoo-python
+#: code:addons/l10n_it_forfettario_sale/models/sale_order.py:0
+msgid "Ordine %s"
+msgstr ""
+
+#. module: l10n_it_forfettario_sale
+#: model:ir.model,name:l10n_it_forfettario_sale.model_sale_order
+msgid "Sales Order"
+msgstr ""
