@@ -8,6 +8,7 @@
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button type="object" name="action_open_expected_revenue"
                         class="oe_stat_button" icon="fa-calendar-check-o"
+                        groups="account.group_account_invoice"
                         invisible="not l10n_it_forfettario_expected_revenue_id">
                     <div class="o_stat_info">
                         <span class="o_stat_text">Lavoro</span>

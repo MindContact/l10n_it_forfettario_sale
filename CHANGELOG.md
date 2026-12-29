@@ -6,6 +6,12 @@ Il formato segue [Keep a Changelog 1.1.0](https://keepachangelog.com/it/1.1.0/).
 
 ## [Unreleased]
 
+## [18.0.1.0.1] - 2026-12-29
+
+### Fixed
+
+- Un venditore senza permessi di Fatturazione può confermare, fatturare e annullare un ordine in un'azienda forfettaria: prima riceveva un errore di accesso. Il pulsante *Lavoro Previsto* sull'ordine resta riservato a chi ha accesso alla Fatturazione.
+
 ## [18.0.1.0.0] - 2026-12-29
 
 Prima versione pubblica. Le funzionalità del modulo:

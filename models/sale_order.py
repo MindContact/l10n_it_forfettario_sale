@@ -45,8 +45,10 @@ class SaleOrder(models.Model):
 
     def action_confirm(self):
         res = super().action_confirm()
-        Expected = self.env['l10n_it_forfettario.expected.revenue']
-        for order in self:
+        # sudo: salespeople confirm orders without accounting rights; the forecast
+        # is created from the order itself, in the order's company
+        Expected = self.env['l10n_it_forfettario.expected.revenue'].sudo()
+        for order in self.sudo():
             if order.l10n_it_forfettario_expected_revenue_id:
                 continue
             if not order.company_id.l10n_it_is_forfettario or not order.amount_untaxed:
@@ -58,7 +60,7 @@ class SaleOrder(models.Model):
     def _create_invoices(self, grouped=False, final=False, date=None):
         moves = super()._create_invoices(grouped=grouped, final=final, date=date)
         # Fatturato l'ordine, il lavoro previsto esce dalle previsioni: niente doppi conteggi
-        for order in self:
+        for order in self.sudo():
             expected = order.l10n_it_forfettario_expected_revenue_id
             if not expected or expected.state in ('invoiced', 'cancelled'):
                 continue
@@ -71,7 +73,7 @@ class SaleOrder(models.Model):
 
     def _action_cancel(self):
         res = super()._action_cancel()
-        for order in self:
+        for order in self.sudo():
             expected = order.l10n_it_forfettario_expected_revenue_id
             if expected and expected.state not in ('invoiced', 'cancelled'):
                 expected.action_cancel()

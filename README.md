@@ -48,7 +48,7 @@ La disinstallazione toglie il collegamento fra ordini e lavori previsti; i lavor
 odoo-bin -d <database_di_prova> -i l10n_it_forfettario_sale --test-enable --test-tags /l10n_it_forfettario_sale --stop-after-init
 ```
 
-9 test: creazione alla conferma, nessun doppione alla riconferma, passaggio a *Fatturato*, annullamento, data di incasso dai termini di pagamento.
+10 test: creazione alla conferma, nessun doppione alla riconferma, passaggio a *Fatturato*, annullamento, data di incasso dai termini di pagamento.
 
 ## Dipendenze
 
